@@ -1,0 +1,48 @@
+To use forms in flask install
+    pip install flask-wtf 
+    wtf -> Web Template Forms
+
+
+username = StringField('NameAppearsInWeb', validators=[DataRequired(), Length(min=4, max=20)])
+    like: username = StringField('Useranme: ', validators=[DataRequired(), Length(min=4, max=20)])
+
+
+Forms in html:
+use csrf:  {{ form.hidden_tag() }}
+for encrypt data that get from Form:  app.config['SECRECT_KEY'] = 'supersecret123'
+    
+
+
+With email validation use: pip install email_validator
+
+
+Connection with DB:
+in Django, ORM downloaded auto
+but in flask must install ORM for flask named pip install flask-sqlalchemy
+
+ORM middleware translate classes into queries 
+
+intialize DB:
+app.config['SQLALCHEMY_DAYABASE_URI'] = 'sqlite:///nameOfCreatedFile.db'
+like: app.config['SQLALCHEMY_DAYABASE_URI'] = 'sqlite:///site.db'
+
+
+
+to use pg:
+app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://username:password@localhost:5432/mydatabase'
+
+
+To make migration:
+pip install flask_migrate
+
+from flask_migrate import Migrate
+migrate = Migrate(app, db)
+
+
+in cmd: 
+    flask db init ,,, Do it once at the start of program
+    flask db migrate -m "Initial Migration" ,,,, -m message,,, make script to make table after that by next command
+    flask db upgrade ,,, Create table at DB
+
+
+name property in input field is important to use in flask not id
